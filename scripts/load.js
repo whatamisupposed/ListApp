@@ -26,7 +26,7 @@ function loadData() {
         var container = document.querySelector('.container');
         container.innerHTML = ''; // Clear container before loading
 
-        data.lists.forEach(function(listData) {
+        data.lists.forEach(function(listData, index) {
             var newListDiv = document.createElement('div');
             newListDiv.classList.add('list-container');
             
@@ -49,6 +49,7 @@ function loadData() {
             newListDiv.appendChild(newTaskInput);
 
             var newTaskList = document.createElement('ul');
+            newTaskList.id = 'taskList_' + Date.now() + '_' + index; // addTask finds the list by id
             listData.tasks.forEach(function(taskObj) {
                 var li = createTaskElement(taskObj.name, taskObj.completed);
                 newTaskList.appendChild(li);
