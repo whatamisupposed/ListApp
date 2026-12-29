@@ -64,12 +64,6 @@ function addNewList() {
 
     container.appendChild(newListDiv);
 
-    // Add event listener for the "Add Task" button
-    addTaskButton.addEventListener('click', function() {
-        addTask(newTaskInput, newTaskList.id);
-        saveData(); 
-    });
-
     // Ensure event listeners for editing, deleting, and completing tasks are attached
     attachTaskEventListeners(newTaskList);
 
