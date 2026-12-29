@@ -1,23 +1,3 @@
-function addTask(taskInput, taskListId) {
-    var task = taskInput.value.trim();
-    if (task !== '') {
-        var taskList = document.getElementById(taskListId);
-        if (!taskList) {
-            console.error("Task list not found!");
-            return;
-        }
-        var li = createTaskElement(task);
-
-        taskList.appendChild(li);
-
-        // Attach event listeners for the newly added task
-        attachTaskEventListeners(li);
-
-        taskInput.value = '';
-        saveData(); // Save data after adding a task
-    }
-}
-
 function editTask(li) {
     var taskTextElement = li.firstChild; // Get the text node of the list item
     var taskText = taskTextElement.textContent; // Get the text content of the list item
@@ -157,11 +137,17 @@ function addTask(taskInput, taskListId) {
 
         taskList.appendChild(li);
 
-        // Attach event listeners for the newly added task
-        attachTaskEventListeners(task);
-
         taskInput.value = '';
         saveData();
     }
 }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+
+// Removes every checked task from one list
+function clearCompletedTasks(taskList) {
+    taskList.querySelectorAll('li').forEach(function(li) {
+        if (li.querySelector('input[type="checkbox"]').checked) {
+            li.remove();
+        }
+    });
+}
+                                                                                                                                                                                                                                                                                                                                                                            
